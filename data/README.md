@@ -10,11 +10,7 @@ data/im_t1_3d_1000/
 ```
 
 ## 받는 법
-```bash
-gh auth login                     # 처음 한 번 (저장소가 비공개라 필요)
-python scripts/download_data.py   # Release data-v1에서 받아 data/im_t1_3d_1000/ 에 푼다
-```
-브라우저로 받으려면 저장소의 Releases → `data-v1` → `im_t1_3d_1000.zip`을 받아 `data/`에 두고 위 스크립트를 실행한다.
+원본 Bearing-UAV-90K에 라이선스 표시가 없어 샘플 데이터는 공개 배포하지 않는다. 아래 "처음부터 다시 만들기"로 만든다. 팀원은 받아 둔 `im_t1_3d_1000.zip`을 `data/`에 두고 `python scripts/download_data.py`를 실행하면 풀린다.
 
 Kaggle에서 돌리려면 이 zip을 자기 Kaggle 데이터셋으로 올리고 `build_kernel.py --dataset`에 그 이름을 넣는다.
 
@@ -25,7 +21,7 @@ python scripts/export_block_index.py --capstone1 ../bearinguav
 ```
 `data/im_t1_3d_1000/`에 `block_index.csv`(set, k, block_x, block_y)와 `maps/3d_ho38bc.jpg`, `maps/3d_ho37bc.jpg`(도시 지도, 장당 약 4 MB)가 생긴다. Kaggle에는 zip 하나가 아니라 이 폴더째 `kaggle datasets create -p data/im_t1_3d_1000 --dir-mode zip`으로 올린다. 커널이 압축 안 된 `samples.csv`를 찾기 때문이다.
 
-## 처음부터 다시 만들기 (보통은 필요 없음)
+## 처음부터 다시 만들기
 capstone1 저장소와 Bearing-UAV-90K 원본이 있어야 한다.
 ```bash
 cd capstone1 && python <이 저장소>/scripts/export_from_capstone1.py --n 1000 --out <폴더>

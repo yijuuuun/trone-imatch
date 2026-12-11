@@ -160,8 +160,7 @@ R4는 **이동 센서 오차가 클 때**를 위한 보조 복구 장치다. 대
 ```bash
 pip install -r requirements.txt
 
-# 1) 설치 확인 (CPU, 몇 초)
-python scripts/download_data.py      # 샘플 데이터 (GitHub Release, gh auth login 필요)
+# 1) 설치 확인 (CPU, 몇 초). 샘플 데이터를 data/im_t1_3d_1000/에 먼저 만든다 (data/README.md)
 python scripts/run.py --data data/im_t1_3d_1000 --out outputs/check --matchers cv-sift --n 5 --device cpu
 
 # 2) 최종 v1 항법 (GPU): 추측 항법, R1, 최종 v1을 같은 구간에서
@@ -205,6 +204,19 @@ trone-imatch/
 | XIAN-VisLoc | R4 확인 실험 (비행 12개, 217구간) | 사전 등록 후 실행 |
 
 결과를 보고 정한 규칙은 그 데이터로 판정하지 않는다. 예외는 두 가지(매처를 평가용 도시 k < 100으로 고름, R4 채택을 평가용 결과를 본 뒤 정함)이고, 각 실험 README에 적었다.
+
+### 데이터 라이선스
+
+데이터는 이 저장소에서 나눠주지 않는다. 각 배포처에서 직접 받아야 한다(2026-12-11 확인).
+
+| 데이터·모델 | 라이선스 |
+| --- | --- |
+| [UAV-VisLoc](https://github.com/IntelliSensing/UAV-VisLoc) | 명시 없음, 인용 요청. 위성 지도는 Google Maps 이미지 |
+| [Bearing-UAV-90K](https://huggingface.co/datasets/HaoyZhou/bearinguav) | 데이터는 명시 없음 ([코드](https://github.com/liukejia121/bearinguav)는 Apache-2.0) |
+| [XIAN-VisLoc](https://huggingface.co/datasets/VERYBC/XIAN_Visloc) | 데이터는 명시 없음 ([코드](https://github.com/VERYBC/UCVL)는 Apache-2.0) |
+| [AerialVL](https://huggingface.co/datasets/hmf21/AerialVL) | CC BY 4.0 |
+| [VPAIR](https://github.com/AerVisLoc/vpair) | 학술용만, 상업 이용 금지 |
+| [LoMa](https://github.com/davnords/loma) (매처) | 코드 MIT, LightGlue에서 온 매처 부분은 Apache-2.0 |
 
 ## 👥 팀
 
